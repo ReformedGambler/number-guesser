@@ -2,8 +2,6 @@
 
 #include <iostream>
 
-// Add feature where if 3 wrongs then lose forever
-
 int main() {
 	// Mutable variables
 	int num{ 5 };
