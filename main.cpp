@@ -2,16 +2,24 @@
 
 #include <iostream>
 
-int main() {
-	int guess{};
-	std::cout << "Enter your number guess (0-10): ";
-	std::cin >> guess;
+// Adding feature to keep letting player guess
 
+int main() {
+	int guess{ prompt() };
 	int num{ 5 };
-	if (guess == num) {
-		win();
-	}
-	else {
-		lose();
+
+	while (true) {
+		if (guess == num) {
+			win();
+			breakline();
+			break;
+		}
+		else {
+			lose();
+			breakline();
+			breakline();
+		}
+
+		guess = prompt();
 	}
 }
