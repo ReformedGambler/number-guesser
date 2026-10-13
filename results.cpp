@@ -9,7 +9,7 @@ int prompt() {
 
 	std::cout << "Enter your number guess (0-10): ";
 	std::cin >> guess;
-	breakline();
+	std::cout << '\n';
 
 	return guess;
 }

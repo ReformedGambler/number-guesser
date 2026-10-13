@@ -2,22 +2,31 @@
 
 #include <iostream>
 
-// Adding feature to keep letting player guess
+// Add feature where if 3 wrongs then lose forever
 
 int main() {
-	int guess{ prompt() };
+	// Mutable variables
 	int num{ 5 };
+	int maxTries{ 3 };
 
-	while (true) {
+	// Immutable variables
+	int count{};
+	int guess{ prompt() };
+	while (count != maxTries) {
 		if (guess == num) {
 			win();
+
 			breakline();
 			break;
 		}
 		else {
+			count++;
 			lose();
+
 			breakline();
 			breakline();
+
+			if (count == maxTries) { break; }
 		}
 
 		guess = prompt();
