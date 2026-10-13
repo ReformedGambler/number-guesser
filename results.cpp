@@ -1,9 +1,5 @@
 #include <iostream>
 
-void breakline() {
-	std::cout << '\n';
-}
-
 int prompt() {
 	int guess{};
 
@@ -20,4 +16,17 @@ void win() {
 
 void lose() {
 	std::cout << "You lose!";
+}
+
+void wrong(int guess, int num) {
+	if (guess > num) {
+		std::cout
+			<< "Lower..."
+			<< '\n';
+	}
+	else if (guess < num) {
+		std::cout
+			<< "Higher..."
+			<< '\n';
+	}
 }

@@ -14,19 +14,24 @@ int main() {
 		if (guess == num) {
 			win();
 
-			breakline();
+			std::cout << '\n';
+
 			break;
 		}
 		else {
 			count++;
-			lose();
 
-			breakline();
-			breakline();
+			if (count == maxTries) {
+				lose();
 
-			if (count == maxTries) { break; }
+				return 0;
+			}
+
+			wrong(guess, num);
+			std::cout << '\n';
 		}
-
 		guess = prompt();
 	}
+
+	return 0;
 }
